@@ -1,0 +1,15 @@
+__pycache__/
+.ipynb_checkpoints/
+.env
+.env.*
+kaggle.json
+data/
+datasets/
+portfolio_outputs/
+*.csv
+*.parquet
+*.pt
+*.pth
+*.pkl
+*.onnx
+*.zip

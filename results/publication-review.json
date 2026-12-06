@@ -1,0 +1,57 @@
+[
+  {
+    "competition": "dal-shemagh-detection-challenge",
+    "eligibility": "eligible",
+    "rulesUrl": "https://www.kaggle.com/competitions/dal-shemagh-detection-challenge/rules",
+    "reviewed": "2026-12-06",
+    "rulesSha256": "06c260397ec69e6e68833864c016625f53036738d7c8b096a8be65975c958bcd",
+    "restriction": null,
+    "evidence": null,
+    "verification": "Public Kaggle notebook verified; normal competition association retained (judged entries have no prediction dataset). No run executed.",
+    "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-shemagh-detection"
+  },
+  {
+    "competition": "5-day-ai-agents-intensive-vibecoding-course-with-google",
+    "eligibility": "eligible",
+    "rulesUrl": "https://www.kaggle.com/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google/rules",
+    "reviewed": "2026-12-06",
+    "rulesSha256": "7469c3e878959438ef92e253429c1e888d4fea5d4719e7c8f33a794ee9f11a3a",
+    "restriction": null,
+    "evidence": null,
+    "verification": "Public Kaggle notebook verified; normal competition association retained (judged entries have no prediction dataset). No run executed.",
+    "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-agents-course-tools"
+  },
+  {
+    "competition": "vibecoding-agents-capstone-project",
+    "eligibility": "eligible",
+    "rulesUrl": "https://www.kaggle.com/competitions/vibecoding-agents-capstone-project/rules",
+    "reviewed": "2026-12-06",
+    "rulesSha256": "cd0befa7ad112b073c39e037b11d82a6c17ba02308b3d19a7e8ad0518d5c6b6d",
+    "restriction": null,
+    "evidence": null,
+    "verification": "Public Kaggle notebook verified; normal competition association retained (judged entries have no prediction dataset). No run executed.",
+    "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-agents-capstone-reviewer"
+  },
+  {
+    "competition": "MDA-Ethical-AI-KAUST-Academy",
+    "eligibility": "eligible",
+    "rulesUrl": "https://www.kaggle.com/competitions/MDA-Ethical-AI-KAUST-Academy/rules",
+    "reviewed": "2026-12-06",
+    "rulesSha256": "0e70e9a23fe5312a6ce72f240cec70872cf378038506fcb1ce68ada9163d527c",
+    "restriction": null,
+    "evidence": null,
+    "verification": "Public Kaggle notebook verified; normal competition association retained (judged entries have no prediction dataset). No run executed.",
+    "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-madinah-crowd-counts"
+  },
+  {
+    "competition": "sartorius-cell-instance-segmentation",
+    "eligibility": "eligible",
+    "rulesUrl": "https://www.kaggle.com/competitions/sartorius-cell-instance-segmentation/rules",
+    "reviewed": "2026-12-06",
+    "rulesSha256": "477de5965225011cf1779dc5c4629e1bf1a9c60b276b31e1c0addf6a8858e782",
+    "restriction": null,
+    "evidence": null,
+    "verification": "Public notebook verified. Native competition publication was accepted, or the existing accepted public copy was verified read-only. Judged entries have no prediction dataset. No run executed.",
+    "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-sartorius-cell-segmentation"
+  }
+]

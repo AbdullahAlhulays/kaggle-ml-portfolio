@@ -1,0 +1,89 @@
+[
+  {
+    "competition": "sartorius-cell-instance-segmentation",
+    "title": "Cell instance segmentation",
+    "kind": "New proposed solution",
+    "source": null,
+    "notebook": "competitions/sartorius-cell-instance-segmentation/notebooks/solution.ipynb",
+    "method": "Mask R-CNN, image-level stratified validation, microscopy contrast normalization, RLE masks, instance-level precision over IoU thresholds and overlap-safe inference.",
+    "historical": null,
+    "accountRank": 0,
+    "teamCount": 1505,
+    "publishedSlug": "portfolio-sartorius-cell-segmentation",
+    "notebookSha256": "84ff35e70ca157a4b65271f1a9588948bb69b42faedd477e8bdb7c9d848b2818",
+    "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-sartorius-cell-segmentation",
+    "releaseStatus": "public, individually cleared"
+  },
+  {
+    "competition": "dal-shemagh-detection-challenge",
+    "title": "Shemagh detection and placement",
+    "kind": "Reconstructed from earlier work",
+    "source": null,
+    "notebook": "competitions/dal-shemagh-detection-challenge/notebooks/solution.ipynb",
+    "method": "YOLO detection trained from scratch, class imbalance handling, horizontal-flip inference and a supervised geometric placement classifier evaluated on held-out images.",
+    "historical": {
+      "ref": 50385779,
+      "date": "2026-02-15T22:36:01.263Z",
+      "publicScore": "0.709",
+      "privateScore": "0.665",
+      "status": "COMPLETE"
+    },
+    "accountRank": 52,
+    "teamCount": 146,
+    "publishedSlug": "portfolio-shemagh-detection",
+    "notebookSha256": "9d231e3b0c5296a04824cfeae49fb1a3448acd464a1e89f1f20d99a40b9d9e81",
+    "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-shemagh-detection",
+    "releaseStatus": "public, individually cleared"
+  },
+  {
+    "competition": "5-day-ai-agents-intensive-vibecoding-course-with-google",
+    "title": "Agents course: safe tools and session memory",
+    "kind": "New proposed solution",
+    "source": null,
+    "notebook": "competitions/5-day-ai-agents-intensive-vibecoding-course-with-google/notebooks/solution.ipynb",
+    "method": "Typed function tools, request routing, bounded session memory, input/output validation, adversarial tests and an optional Google ADK/Gemini adapter.",
+    "historical": null,
+    "accountRank": 0,
+    "teamCount": 0,
+    "publishedSlug": "portfolio-agents-course-tools",
+    "notebookSha256": "6249bbb4b3d358c0992b9ebf9e30eb5e3475a1689c8575bb22c385a94cfec361",
+    "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-agents-course-tools",
+    "releaseStatus": "public, individually cleared"
+  },
+  {
+    "competition": "vibecoding-agents-capstone-project",
+    "title": "Agents capstone: evidence-grounded experiment reviewer",
+    "kind": "New proposed solution",
+    "source": null,
+    "notebook": "competitions/vibecoding-agents-capstone-project/notebooks/solution.ipynb",
+    "method": "Evidence retrieval, provenance-aware claims, a bounded tool workflow, abstention on missing evidence, regression evaluation and an optional Google ADK/Gemini adapter.",
+    "historical": null,
+    "accountRank": 0,
+    "teamCount": 6030,
+    "publishedSlug": "portfolio-agents-capstone-reviewer",
+    "notebookSha256": "249a985cf2bcb50d605568254ec57c1e9d403e182788269cf81f28c83d15e7e3",
+    "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-agents-capstone-reviewer",
+    "releaseStatus": "public, individually cleared"
+  },
+  {
+    "competition": "MDA-Ethical-AI-KAUST-Academy",
+    "title": "Madinah crowd-count reconstruction",
+    "kind": "Reconstructed from earlier work",
+    "source": null,
+    "notebook": "competitions/mda-ethical-ai-kaust-academy/notebooks/solution.ipynb",
+    "method": "Task-specific causal/retrospective masking, camera lags and donor features, leave-day-out validation, Extra Trees/LightGBM blend, interpolation reference and per-kind normalized MAE.",
+    "historical": {
+      "ref": 58638447,
+      "date": "2026-11-20T22:50:59.620Z",
+      "publicScore": "0.843",
+      "privateScore": "0.856",
+      "status": "COMPLETE"
+    },
+    "accountRank": 362,
+    "teamCount": 456,
+    "publishedSlug": "portfolio-madinah-crowd-counts",
+    "notebookSha256": "e5ee5fdb2341392ecd66460705f7ffc2f3451592fec8d0ccb4a1c118711c2c17",
+    "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-madinah-crowd-counts",
+    "releaseStatus": "public, individually cleared"
+  }
+]
