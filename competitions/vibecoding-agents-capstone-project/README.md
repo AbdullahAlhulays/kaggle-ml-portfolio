@@ -1,32 +1,50 @@
 # Agents capstone: evidence-grounded experiment reviewer
 
-[Competition](https://www.kaggle.com/competitions/vibecoding-agents-capstone-project) · [Rules](https://www.kaggle.com/competitions/vibecoding-agents-capstone-project/rules) · [Notebook](notebooks/solution.ipynb)
+Review experiment claims without confusing historical leaderboard references with measured validation or proven execution lineage. This is a proposed evidence-review workflow; it is not a submitted or awarded capstone.
 
-## Implementation
+**Implementation: New proposed solution.** Prepared with coding assistance on December 6, 2026. This portfolio edition is not presented as original historical submission source. Offline deterministic workflows were executed successfully; optional live models were not called.
 
-**New proposed solution.** Evidence retrieval, provenance-aware claims, a bounded tool workflow, abstention on missing evidence, regression evaluation and an optional Google ADK/Gemini adapter.
+[Notebook](notebooks/solution.ipynb) · [Competition](https://www.kaggle.com/competitions/vibecoding-agents-capstone-project) · [Rules](https://www.kaggle.com/competitions/vibecoding-agents-capstone-project/rules) · [Kaggle copy](https://www.kaggle.com/code/abdullahhalees/portfolio-agents-capstone-reviewer)
 
-## Historical evidence
+## Methodology and technical decisions
 
-No historical scored submission was found. The reconstructed/portfolio edition is unexecuted and makes no achieved-score claim. Account overview rank: unranked. This position is not independently linked to the best historical upload.
+- Validate typed, explicitly synthetic evidence records and provenance states before generating a report.
+- Use exact-identifier retrieval and structured review tools; unknown evidence causes abstention instead of invented scores.
+- Keep recorded validation, historical references and artifact-association limits separate. Hash the canonical report to check deterministic output.
+- Test provenance labels, missing-evidence refusal, injected identifiers, deterministic hashes, invalid metadata and non-finite scores.
+- An optional ADK/Gemini agent explains tool evidence; the structured tool report remains authoritative. No trained model or prediction dataset is involved.
 
-## Run
+## Results and provenance
 
-Use Python 3.11, install `requirements.txt`, obtain the competition data under its rules and run the notebook in order. Its setup includes inline dependencies for the Kaggle copy. Mode flags in inherited pipelines distinguish validation/OOF/final training; full fits and model downloads are deliberate user actions. No private datasets or trained weights are distributed.
+No historical scored submission or competition achievement is claimed for this entry. This is a new portfolio proposal.
 
-## Validation boundary
+## Reproduce
 
-Notebook schema, Python syntax, embedded worker syntax and offline helper checks are verified separately in the main QA report. This is **not** an end-to-end training certification. Inspect generated validation output before making any accuracy claim.
+```sh
+# From the repository root, with Python 3.11 and the QA dependencies installed:
+python tools/test_helpers.py
+```
 
-## Provenance
+This executes both offline agent notebooks, excludes package installation, uses synthetic fixtures and makes no provider calls. Alternatively, open this notebook in Jupyter and run the code cells in order; leave both installation and live-model flags disabled.
 
-New implementation; no historical authorship claimed.
-Reconstruction and cleanup were performed with coding assistance on December 6, 2026. See the main README for historical metrics, publication links and remaining runtime limits.
+**Inputs:** None. All included numerical records are clearly fictional test fixtures, not competition results.
 
-## Dependency resolution
+**Controls and resources:** Keep `ALLOW_LIVE_MODEL=False`. The default workflow uses standard-library modules and needs no API key. `requirements.txt` pins the optional ADK environment for Linux/Python 3.11; live provider behavior remains unverified. Enable it only after configuring your own key and available model.
 
-`requirements.in` preserves the declared direct dependencies; `requirements.txt` is an exact transitive resolution for Linux/Python 3.11, generated without installing training frameworks. A full training environment was not executed. The Kaggle copy includes the resolved packages inline.
+**Generated artifacts:** `portfolio_outputs/capstone/{report.json,evaluation.json}` These remain ignored local outputs; do not commit data, predictions, weights or credentials.
 
-## Publication review
+`requirements.in` records direct dependencies; `requirements.txt` is an exact transitive Linux/Python 3.11 metadata resolution. This is not a certified Windows/CUDA environment or proof of a successful full model run. The notebook should use a fresh kernel after dependency changes.
 
-Reviewed individually on December 6, 2026. The rules permit public code sharing, and the new portfolio notebook is publicly available on Kaggle through the normal accepted publication route. No private datasets or original prediction uploads are distributed. [Public Kaggle copy](https://www.kaggle.com/code/abdullahhalees/portfolio-agents-capstone-reviewer).
+## Skills demonstrated
+
+Structured provenance, typed validation, evidence retrieval, deterministic workflows, regression testing and bounded agent orchestration.
+
+## Evaluation limits
+
+No official submission, video, judged score, award or deployment exists for this edition. A real judged entry requires the event-specific write-up/media deliverables. Tool tests do not certify model-generated prose, and artifact equality alone does not prove historical execution lineage.
+
+See [quality checks](../../docs/QUALITY_REVIEW.md) for actual static/offline checks. Validation design, fixture tests and historical results must not be substituted for new achieved leaderboard performance.
+
+## Publication and attribution
+
+Individually reviewed for source-only public sharing on December 6, 2026; an accepted public Kaggle portfolio copy is linked above. Data, checkpoints and original prediction files are excluded. The GitHub edition may contain later documentation and validation fixes; the Kaggle copy is a prior snapshot, not proof of byte-identical execution. Follow competition rules and third-party licenses when obtaining assets. See [attribution](../../ATTRIBUTION.md).

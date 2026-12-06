@@ -10,7 +10,7 @@
     "accountRank": 0,
     "teamCount": 1505,
     "publishedSlug": "portfolio-sartorius-cell-segmentation",
-    "notebookSha256": "84ff35e70ca157a4b65271f1a9588948bb69b42faedd477e8bdb7c9d848b2818",
+    "notebookSha256": "6671e80f1450abc14cd454c10b34aa7dcd296ba9567b38997990aff33e55c9d3",
     "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-sartorius-cell-segmentation",
     "releaseStatus": "public, individually cleared"
   },
@@ -31,7 +31,7 @@
     "accountRank": 52,
     "teamCount": 146,
     "publishedSlug": "portfolio-shemagh-detection",
-    "notebookSha256": "9d231e3b0c5296a04824cfeae49fb1a3448acd464a1e89f1f20d99a40b9d9e81",
+    "notebookSha256": "336c62343d383e99e4fb1b7ed859b5cf29d9393a4620df27d7b39aab4150d6e7",
     "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-shemagh-detection",
     "releaseStatus": "public, individually cleared"
   },
@@ -46,7 +46,7 @@
     "accountRank": 0,
     "teamCount": 0,
     "publishedSlug": "portfolio-agents-course-tools",
-    "notebookSha256": "6249bbb4b3d358c0992b9ebf9e30eb5e3475a1689c8575bb22c385a94cfec361",
+    "notebookSha256": "4aede90a72d00ee3348a34f8b5cb8590abdd57cadbd7c306ea2af34710b35875",
     "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-agents-course-tools",
     "releaseStatus": "public, individually cleared"
   },
@@ -61,7 +61,7 @@
     "accountRank": 0,
     "teamCount": 6030,
     "publishedSlug": "portfolio-agents-capstone-reviewer",
-    "notebookSha256": "249a985cf2bcb50d605568254ec57c1e9d403e182788269cf81f28c83d15e7e3",
+    "notebookSha256": "8c9de8e0b6e8a576be2d33b0278423bdae3869e319a51d78a7dfb4d21456fc52",
     "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-agents-capstone-reviewer",
     "releaseStatus": "public, individually cleared"
   },
@@ -82,7 +82,7 @@
     "accountRank": 362,
     "teamCount": 456,
     "publishedSlug": "portfolio-madinah-crowd-counts",
-    "notebookSha256": "e5ee5fdb2341392ecd66460705f7ffc2f3451592fec8d0ccb4a1c118711c2c17",
+    "notebookSha256": "3beb293cfa0232631294378c24b89cb45d5a4a98ab0c248f8b4aeb9e2c42f8bb",
     "kaggleUrl": "https://www.kaggle.com/code/abdullahhalees/portfolio-madinah-crowd-counts",
     "releaseStatus": "public, individually cleared"
   }

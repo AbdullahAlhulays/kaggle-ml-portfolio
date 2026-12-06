@@ -1,32 +1,53 @@
 # Madinah crowd-count reconstruction
 
-[Competition](https://www.kaggle.com/competitions/MDA-Ethical-AI-KAUST-Academy) · [Rules](https://www.kaggle.com/competitions/MDA-Ethical-AI-KAUST-Academy/rules) · [Notebook](notebooks/solution.ipynb)
+Estimate missing and future camera crowd counts under different observation boundaries. Separating retrospective reconstruction from forecasting matters because future observations can make an apparently accurate forecast invalid.
 
-## Implementation
+**Implementation: Reconstructed from earlier work.** Prepared with coding assistance on December 6, 2026. This portfolio edition is not presented as original historical submission source. Training and competition-data inference have not been executed for this edition.
 
-**Reconstructed from earlier work.** Task-specific causal/retrospective masking, camera lags and donor features, leave-day-out validation, Extra Trees/LightGBM blend, interpolation reference and per-kind normalized MAE.
+[Notebook](notebooks/solution.ipynb) · [Competition](https://www.kaggle.com/competitions/MDA-Ethical-AI-KAUST-Academy) · [Rules](https://www.kaggle.com/competitions/MDA-Ethical-AI-KAUST-Academy/rules) · [Kaggle copy](https://www.kaggle.com/code/abdullahhalees/portfolio-madinah-crowd-counts)
 
-## Historical evidence
+## Methodology and technical decisions
 
-Historical private/public score: **0.856 / 0.843**, submission `58638447`. The competition selects by the public/private mean: **0.8495**, lower is better. The reconstructed/portfolio edition is unexecuted and makes no achieved-score claim. Account overview rank: 362/456. This position is not independently linked to the best historical upload.
+- Inspect available counts by task kind and camera. Keep whole days separate during development evaluation.
+- Construct cyclic time features, forecast horizons, camera priors, last-observed values/ages, donor-camera summaries and interpolation references.
+- Fit priors outside the queried recording. Hide the target camera or missing window before feature construction; cut off every camera at `now` for forecast/hidden-future queries.
+- Fit median-imputed Extra Trees (300 trees) and LightGBM (350 estimators, learning rate 0.035); blend predictions 50/50 using a choice fixed before validation.
+- Report task-wise MAE relative to the notebook's fallback references. This synthetic masking protocol is a development diagnostic, not the organizer's exact hidden generator or official normalization.
 
-## Run
+## Results and provenance
 
-Use Python 3.11, install `requirements.txt`, obtain the competition data under its rules and run the notebook in order. Its setup includes inline dependencies for the Kaggle copy. Mode flags in inherited pipelines distinguish validation/OOF/final training; full fits and model downloads are deliberate user actions. No private datasets or trained weights are distributed.
+Historical submission `58638447`: private **0.856**, public **0.843**. These are verified account submission records, not measurements from this reconstructed source. The exact original execution/version association is not established. The recorded public/private mean is **0.8495**, lower is better, under the competition’s final-ranking rule. Account position snapshot: 362/456 (December 4, 2026); it is not independently tied to this upload or reconstruction. No medal or award is claimed.
 
-## Validation boundary
+## Reproduce
 
-Notebook schema, Python syntax, embedded worker syntax and offline helper checks are verified separately in the main QA report. This is **not** an end-to-end training certification. Inspect generated validation output before making any accuracy claim.
+```sh
+python3.11 -m venv .venv
+# Activate the environment for your shell, then:
+python -m pip install -r competitions/mda-ethical-ai-kaust-academy/requirements.txt
+python -m pip install jupyterlab
+jupyter lab competitions/mda-ethical-ai-kaust-academy/notebooks/solution.ipynb
+```
 
-## Provenance
+Before opening the notebook, set `COMPETITION_DATA_DIR` to your authorized extracted data directory. If unset, the notebook attempts `kagglehub.competition_download` using your own Kaggle access. Run setup and EDA first, review the training settings, then deliberately execute fitting and inference. The inline install cell is optional when requirements were already installed.
 
-New implementation; no historical authorship claimed.
-Reconstruction and cleanup were performed with coding assistance on December 6, 2026. See the main README for historical metrics, publication links and remaining runtime limits.
+**Inputs:** Authorized `train.csv`, `test.csv` and `sample_submission.csv`; released observations remain distinct from unobserved target rows. The notebook validates required keys, uniqueness and prediction-to-sample alignment.
 
-## Dependency resolution
+**Controls and resources:** `SEED`, `KINDS`, the gap simulation and `model_pair()` define the experiment. This is a CPU tree pipeline; leave-day-out fitting still repeats model fits and may take time. No private kernel output or checkpoint bundle is required.
 
-`requirements.in` preserves the declared direct dependencies; `requirements.txt` is an exact transitive resolution for Linux/Python 3.11, generated without installing training frameworks. A full training environment was not executed. The Kaggle copy includes the resolved packages inline.
+**Generated artifacts:** `portfolio_outputs/madinah/{submission.csv,validation.json}` These remain ignored local outputs; do not commit data, predictions, weights or credentials.
 
-## Publication review
+`requirements.in` records direct dependencies; `requirements.txt` is an exact transitive Linux/Python 3.11 metadata resolution. This is not a certified Windows/CUDA environment or proof of a successful full model run. The notebook should use a fresh kernel after dependency changes.
 
-Reviewed individually on December 6, 2026. The rules permit public code sharing, and the new portfolio notebook is publicly available on Kaggle through the normal accepted publication route. No private datasets or original prediction uploads are distributed. [Public Kaggle copy](https://www.kaggle.com/code/abdullahhalees/portfolio-madinah-crowd-counts).
+## Skills demonstrated
+
+Temporal feature engineering, information-boundary design, tree ensembles, causal masking, missing-data reconstruction and leave-day-out evaluation.
+
+## Evaluation limits
+
+No independent reconstruction score is available. Synthetic windows and normalized development ratios do not reproduce the official test generator. Matching a historical upload does not prove this source version produced it. Future-label perturbation, hidden-camera masking and missing-window masking have offline regression checks.
+
+See [quality checks](../../docs/QUALITY_REVIEW.md) for actual static/offline checks. Validation design, fixture tests and historical results must not be substituted for new achieved leaderboard performance.
+
+## Publication and attribution
+
+Individually reviewed for source-only public sharing on December 6, 2026; an accepted public Kaggle portfolio copy is linked above. Data, checkpoints and original prediction files are excluded. The GitHub edition may contain later documentation and validation fixes; the Kaggle copy is a prior snapshot, not proof of byte-identical execution. Follow competition rules and third-party licenses when obtaining assets. See [attribution](../../ATTRIBUTION.md).

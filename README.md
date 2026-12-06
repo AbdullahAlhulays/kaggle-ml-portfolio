@@ -4,17 +4,25 @@ Five complete public notebooks spanning computer vision, crowd-count forecasting
 
 [Kaggle profile](https://www.kaggle.com/abdullahhalees) · [Publication review](docs/PUBLICATION_REVIEW.md) · [Quality checks](docs/QUALITY_REVIEW.md)
 
+## Start here
+
+- **Temporal ML:** [Madinah](competitions/mda-ethical-ai-kaust-academy/README.md) explains information boundaries, donor features and day-held-out evaluation in a reconstructed pipeline.
+- **Computer vision:** [cell instance segmentation](competitions/sartorius-cell-instance-segmentation/README.md) is a proposed Mask R-CNN solution with mask encodings and instance-level evaluation.
+- **Runnable offline:** the [course tools](competitions/5-day-ai-agents-intensive-vibecoding-course-with-google/README.md) and [evidence reviewer](competitions/vibecoding-agents-capstone-project/README.md) execute with synthetic fixtures and no API calls. These are agent learning demos, not trained ML achievements.
+
 ## Public notebooks
 
 Historical private/public scores are verified submission records, **not results achieved by reconstructed editions**. No notebook in this release was trained or submitted during preparation. Course/capstone proposals have no numerical leaderboard result.
 
-| Entry | Models and ML techniques | Historical private / public | Provenance |
-| --- | --- | --- | --- |
-| [Cell instance segmentation](competitions/sartorius-cell-instance-segmentation/README.md) | Mask R-CNN, image-level stratified validation, microscopy contrast normalization, RLE masks, instance-level precision over IoU thresholds and overlap-safe inference. | No scored submission | New proposed solution |
-| [Shemagh detection and placement](competitions/dal-shemagh-detection-challenge/README.md) | YOLO detection trained from scratch, class imbalance handling, horizontal-flip inference and a supervised geometric placement classifier evaluated on held-out images. | 0.665 / 0.709 | Reconstructed from earlier work |
-| [Agents course: safe tools and session memory](competitions/5-day-ai-agents-intensive-vibecoding-course-with-google/README.md) | Typed function tools, request routing, bounded session memory, input/output validation, adversarial tests and an optional Google ADK/Gemini adapter. | No scored submission | New proposed solution |
-| [Agents capstone: evidence-grounded experiment reviewer](competitions/vibecoding-agents-capstone-project/README.md) | Evidence retrieval, provenance-aware claims, a bounded tool workflow, abstention on missing evidence, regression evaluation and an optional Google ADK/Gemini adapter. | No scored submission | New proposed solution |
-| [Madinah crowd-count reconstruction](competitions/mda-ethical-ai-kaust-academy/README.md) | Task-specific causal/retrospective masking, camera lags and donor features, leave-day-out validation, Extra Trees/LightGBM blend, interpolation reference and per-kind normalized MAE. | 0.856 / 0.843 | Reconstructed from earlier work |
+| Entry | Models and ML techniques | Historical private / public | Account position snapshot* | Provenance |
+| --- | --- | --- | --- | --- |
+| [Cell instance segmentation](competitions/sartorius-cell-instance-segmentation/README.md) | Mask R-CNN, image-level stratified validation, microscopy contrast normalization, RLE masks, instance-level precision over IoU thresholds and overlap-safe inference. | No scored submission | Unranked | New proposed solution |
+| [Shemagh detection and placement](competitions/dal-shemagh-detection-challenge/README.md) | YOLO detection trained from scratch, class imbalance handling, horizontal-flip inference and a supervised geometric placement classifier evaluated on held-out images. | 0.665 / 0.709 | 52 / 146 | Reconstructed from earlier work |
+| [Agents course: safe tools and session memory](competitions/5-day-ai-agents-intensive-vibecoding-course-with-google/README.md) | Typed function tools, request routing, bounded session memory, input/output validation, adversarial tests and an optional Google ADK/Gemini adapter. | No scored submission | Unranked | New proposed solution |
+| [Agents capstone: evidence-grounded experiment reviewer](competitions/vibecoding-agents-capstone-project/README.md) | Evidence retrieval, provenance-aware claims, a bounded tool workflow, abstention on missing evidence, regression evaluation and an optional Google ADK/Gemini adapter. | No scored submission | Unranked | New proposed solution |
+| [Madinah crowd-count reconstruction](competitions/mda-ethical-ai-kaust-academy/README.md) | Task-specific causal/retrospective masking, camera lags and donor features, leave-day-out validation, Extra Trees/LightGBM blend, interpolation reference and per-kind normalized MAE. | 0.856 / 0.843 | 362 / 456 | Reconstructed from earlier work |
+
+*Account positions were captured December 4, 2026. They are not proven ranks of the listed upload or reconstructed notebook. None of the five public notebooks is recovered original submission source: two are reconstructions and three are new proposals. No awards are claimed.
 
 Madinah's selected historical result follows its actual final-ranking rule: minimize the mean of public/private components, **0.8495**. It is a reference target for the reconstructed notebook, not a reproduced result. Historical evidence was audited December 4, 2026; this publication review is dated December 6, 2026. Account/final rankings are not inferred from a best historical upload.
 

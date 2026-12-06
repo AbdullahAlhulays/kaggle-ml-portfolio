@@ -38,6 +38,26 @@ check('hidden_camera_labels_unavailable',equal(x,y))
 q.update(kind='missing',now_minute_of_day=float('nan'));x,_=e['vector'](q,frame,prior)
 other=frame.copy();other.loc[other.unit.eq('cam_A')&other.minute_of_day.between(15,25),'people']=90000;y,_=e['vector'](q,other,prior)
 check('missing_window_labels_unavailable',equal(x,y))
+q.update(kind='hidden-future',now_minute_of_day=15)
+x,_=e['vector'](q,frame,prior)
+other=frame.copy();other.loc[(other.minute_of_day>15)|other.unit.eq('cam_A'),'people']=90000
+y,_=e['vector'](q,other,prior)
+check('hidden_future_masks_target_and_future_donors',equal(x,y))
+
+from types import SimpleNamespace
+class ArrayStub:
+ def __init__(self,values):self.values=np.asarray(values)
+ def cpu(self):return self
+ def numpy(self):return self.values
+def detection_result(boxes,classes,scores,shape=(100,200)):
+ return SimpleNamespace(orig_shape=shape,boxes=SimpleNamespace(xyxy=ArrayStub(boxes),cls=ArrayStub(classes),conf=ArrayStub(scores)))
+geometry=definitions('dal-shemagh-detection-challenge',{'geometry'},{'np':np})['geometry']
+empty=geometry(detection_result(np.zeros((0,4)),[],[]))
+check('shemagh_missing_detections_have_fixed_finite_shape',empty.shape==(12,) and np.isfinite(empty).all() and not empty.any())
+g=geometry(detection_result([[20,20,60,60],[10,10,70,40]],[0,1],[.9,.8]))
+check('shemagh_geometry_normalization_and_overlap',np.allclose(g[[1,2,3,4,10,11]],[.2,.4,.2,.4,.5,-.1]))
+g2=geometry(detection_result([[0,0,10,10],[20,20,60,60],[10,10,70,40]],[0,0,1],[.1,.9,.8]))
+check('shemagh_geometry_selects_highest_confidence_per_class',np.array_equal(g,g2))
 old=os.getcwd();sandbox=ROOT/'portfolio_outputs/offline-checks';sandbox.mkdir(parents=True,exist_ok=True);os.chdir(sandbox)
 try:
  for slug in ['5-day-ai-agents-intensive-vibecoding-course-with-google','vibecoding-agents-capstone-project']:

@@ -1,32 +1,53 @@
 # Shemagh detection and placement
 
-[Competition](https://www.kaggle.com/competitions/dal-shemagh-detection-challenge) · [Rules](https://www.kaggle.com/competitions/dal-shemagh-detection-challenge/rules) · [Notebook](notebooks/solution.ipynb)
+Detect faces and shemaghs and classify whether the garment is correctly placed. The task combines localization with spatial reasoning rather than treating placement as an image-only label.
 
-## Implementation
+**Implementation: Reconstructed from earlier work.** Prepared with coding assistance on December 6, 2026. This portfolio edition is not presented as original historical submission source. Training and competition-data inference have not been executed for this edition.
 
-**Reconstructed from earlier work.** YOLO detection trained from scratch, class imbalance handling, horizontal-flip inference and a supervised geometric placement classifier evaluated on held-out images.
+[Notebook](notebooks/solution.ipynb) · [Competition](https://www.kaggle.com/competitions/dal-shemagh-detection-challenge) · [Rules](https://www.kaggle.com/competitions/dal-shemagh-detection-challenge/rules) · [Kaggle copy](https://www.kaggle.com/code/abdullahhalees/portfolio-shemagh-detection)
 
-## Historical evidence
+## Methodology and technical decisions
 
-Historical private/public score: **0.665 / 0.709**, submission `50385779`. The reconstructed/portfolio edition is unexecuted and makes no achieved-score claim. Account overview rank: 52/146. This position is not independently linked to the best historical upload.
+- Inspect placement imbalance and SHA-256 image duplicates; use one fold of `StratifiedGroupKFold(5)` so exact image duplicates cannot cross the split.
+- Build a YOLO-format working dataset and oversample only the training partition. Validate normalized bounding-box annotations before fitting.
+- Train YOLO11s from its architecture with no external detector weights. Defaults: 60 epochs, 640-pixel inputs, early-stopping patience 12.
+- Extract face/garment confidence, normalized geometry, overlap and relative vertical position. Fit standardized, class-balanced logistic regression for placement.
+- Report held-out detection mAP50–95 and placement F1 separately. The displayed 50/50 combination is a development estimate, not a verified replica of Kaggle scoring. Placement uses augmented inference.
 
-## Run
+## Results and provenance
 
-Use Python 3.11, install `requirements.txt`, obtain the competition data under its rules and run the notebook in order. Its setup includes inline dependencies for the Kaggle copy. Mode flags in inherited pipelines distinguish validation/OOF/final training; full fits and model downloads are deliberate user actions. No private datasets or trained weights are distributed.
+Historical submission `50385779`: private **0.665**, public **0.709**. These are verified account submission records, not measurements from this reconstructed source. The exact original execution/version association is not established. Account position snapshot: 52/146 (December 4, 2026); it is not independently tied to this upload or reconstruction. No medal or award is claimed.
 
-## Validation boundary
+## Reproduce
 
-Notebook schema, Python syntax, embedded worker syntax and offline helper checks are verified separately in the main QA report. This is **not** an end-to-end training certification. Inspect generated validation output before making any accuracy claim.
+```sh
+python3.11 -m venv .venv
+# Activate the environment for your shell, then:
+python -m pip install -r competitions/dal-shemagh-detection-challenge/requirements.txt
+python -m pip install jupyterlab
+jupyter lab competitions/dal-shemagh-detection-challenge/notebooks/solution.ipynb
+```
 
-## Provenance
+Before opening the notebook, set `COMPETITION_DATA_DIR` to your authorized extracted data directory. If unset, the notebook attempts `kagglehub.competition_download` using your own Kaggle access. Run setup and EDA first, review the training settings, then deliberately execute fitting and inference. The inline install cell is optional when requirements were already installed.
 
-New implementation; no historical authorship claimed.
-Reconstruction and cleanup were performed with coding assistance on December 6, 2026. See the main README for historical metrics, publication links and remaining runtime limits.
+**Inputs:** `train_labels.csv`, `images/train/`, `images/test/` and `labels/train/` with YOLO text annotations. The code checks the assumed Face=0/Shemagh=1 label contract; confirm it against your release.
 
-## Dependency resolution
+**Controls and resources:** `SEED`, `EPOCHS`, `IMAGE_SIZE` and `RUN_NAME` are explicit. Use a new `RUN_NAME` for every run: an existing export directory is deliberately not deleted. Detector training is GPU-intensive; no training was performed during this review.
 
-`requirements.in` preserves the declared direct dependencies; `requirements.txt` is an exact transitive resolution for Linux/Python 3.11, generated without installing training frameworks. A full training environment was not executed. The Kaggle copy includes the resolved packages inline.
+**Generated artifacts:** `portfolio_outputs/shemagh/`, including isolated YOLO data, detector run artifacts, `submission.csv` and `validation.json`. These remain ignored local outputs; do not commit data, predictions, weights or credentials.
 
-## Publication review
+`requirements.in` records direct dependencies; `requirements.txt` is an exact transitive Linux/Python 3.11 metadata resolution. This is not a certified Windows/CUDA environment or proof of a successful full model run. The notebook should use a fresh kernel after dependency changes.
 
-Reviewed individually on December 6, 2026. The rules permit public code sharing, and the new portfolio notebook is publicly available on Kaggle through the normal accepted publication route. No private datasets or original prediction uploads are distributed. [Public Kaggle copy](https://www.kaggle.com/code/abdullahhalees/portfolio-shemagh-detection).
+## Skills demonstrated
+
+Object detection, annotation contracts, group-aware validation, imbalance handling, geometric features, test-time augmentation and two-stage ML pipelines.
+
+## Evaluation limits
+
+The held-out set also drives detector early stopping, so its metrics are development estimates. Geometry training uses fitted-detector predictions rather than cross-fitted detections, which may introduce distribution shift. Exact duplicates are grouped; perceptual near-duplicates and person-level identity overlap are not established as excluded. A separate untouched holdout would be needed for a stronger generalization claim.
+
+See [quality checks](../../docs/QUALITY_REVIEW.md) for actual static/offline checks. Validation design, fixture tests and historical results must not be substituted for new achieved leaderboard performance.
+
+## Publication and attribution
+
+Individually reviewed for source-only public sharing on December 6, 2026; an accepted public Kaggle portfolio copy is linked above. Data, checkpoints and original prediction files are excluded. The GitHub edition may contain later documentation and validation fixes; the Kaggle copy is a prior snapshot, not proof of byte-identical execution. Follow competition rules and third-party licenses when obtaining assets. See [attribution](../../ATTRIBUTION.md).

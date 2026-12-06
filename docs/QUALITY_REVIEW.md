@@ -1,24 +1,22 @@
 # Quality review — December 6, 2026
 
-The original reviewed build contains 13 canonical solutions. It is now split into 5 public and 8 private notebooks, one per entry across the two current repository trees. Each includes a professional introduction, setup, methodology, training/evaluation and inference or a course-appropriate tool workflow. Historical scores, dated account positions and reconstructed targets are separated.
+This repository contains five public notebooks: two reconstructions and three new proposals. Eight restricted entries remain in a separate private collection. Exactly one canonical notebook exists per entry across the current trees. No public notebook is claimed as recovered original best-submission source.
 
 ## Checks actually performed
 
-- nbformat validation for all notebooks, Python 3.11 grammar/compilation checks after IPython transformation, no unresolved global names, and syntax validation of the medical pipeline's embedded training worker.
-- Twenty-four offline checks: column-major RLE roundtrips; perfect/empty instance metric cases; forecast future-perturbation invariance; hidden-camera and missing-window masking; exclusion of outcome-only transaction columns; and complete offline agent workflows with adversarial input and provenance tests.
-- Exact dependency resolution for all 13 Linux/Python 3.11 environments using package metadata only. No model weights or training frameworks were installed to claim a training test.
-- Redacted secret scanning; execution outputs, attachments and incidental source metadata removed. Only reviewed source/docs/manifests are included in the release tree.
+- All five public notebooks pass nbformat schema checks, Python 3.11 grammar/compilation checks and unresolved-global checks after IPython transformation.
+- Notebook SHA-256 hashes match the provenance manifest. Execution outputs, execution counts and attachments are cleared; reproduction documents and dependency files are present.
+- **27 public offline checks** exercise column-major RLE roundtrips, instance-metric edge cases, forecasting/hidden-camera/missing-window boundaries, shemagh geometry including empty detections, and both full deterministic agent workflows. The evidence reviewer also rejects invalid/non-string experiment identifiers.
+- Exact Linux/Python 3.11 dependency resolution was performed using package metadata. Lightweight checks ran locally on Python 3.14; Python 3.11 syntax compatibility was checked separately. This does not certify a complete Python 3.11/CUDA training installation.
+- Secret scans cover the working release and all reachable commits in its clean public Git history. Restricted notebook fingerprints and distinctive code-cell comparisons found no matches in the reviewed public histories. This is a bounded automated review, not proof that arbitrary transformed copies could never exist elsewhere.
+- Notebook README links, rules/competition pages and public Kaggle-copy destinations were checked. HTTP success verifies reachability, not dataset access or execution lineage.
 
-## Corrections and preserved approaches
+## Improvements from final review
 
-Removed whole-working-directory deletion from the butterfly notebook and fail safely on a conflicting export directory. Disabled direct train-memory label overrides in medical inference. Replaced private checkpoint/kernel dependencies in Madinah with a self-contained causal-feature pipeline. Excluded categorization timestamps and IDs from transaction predictors; group isolation and fold-local text fitting are explicit. Dal detector initialization is from architecture, without unreviewed external detector weights. Sartorius instance metrics use sparse mask intersections to avoid an excessively large dense integer matrix.
+Replaced shared boilerplate with project-specific problem statements, methods, data contracts, runtime controls, artifacts, skills and evaluation limits. Dependency installation is explicit opt-in in notebooks. Offline agent workflows require neither Google ADK nor API credentials. Historical account positions are labeled dated snapshots rather than attributed ranks. Public Kaggle copies are earlier snapshots; do not assume byte-identical execution with this GitHub revision.
 
-Preserved the user's grayscale EfficientNet ensemble, ConvNeXt flow-cluster segmentation, forward-time sensor model search, Tajweed log-mel CNNs, Arabic transformer/sparse ensemble, DeBERTa genre ensemble and AraBERT document/chunk alignment approaches. The new agents entries are explicitly course/project demonstrations, not invented scored ML competitions.
+## Verification boundary
 
-## Limits
+No competition models were trained, no competition-data inference or GPU job ran, no predictions were submitted and no live LLM calls were made. The deterministic agent workflows and synthetic geometry/masking tests were executed; their success is not a leaderboard result or proof of general model safety.
 
-No model was retrained, no GPU job started, no competition prediction submitted and no live LLM request made. These checks do not certify end-to-end training, pretrained model availability, statistical leakage absence in every inherited experiment, or any reconstructed leaderboard performance. Full fits, dataset access, validation outputs and resource sizing require a deliberate future run. Inherited blend/threshold/model selection scores are development estimates; they are not untouched final holdouts. Review those choices before making a new performance claim.
-
-## Split validation
-
-The two repository trees are checked independently, and their notebook competition sets must be disjoint and cover all 13 entries. The original 24 offline checks are split between the collections; no restricted notebook is needed to run public checks. No training is performed.
+Madinah uses synthetic masking and local reference-normalized MAE, not the exact organizer generator/official normalization. Dal's validation also informs detector early stopping; its two-stage geometry path is not cross-fitted and its combined metric is a development estimate. Sartorius is an untrained proposal. Full environment installation, actual data compatibility, runtime sizing and new measured model performance remain future deliberate verification work.

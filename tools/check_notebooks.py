@@ -1,11 +1,19 @@
-import pathlib,json,ast,io,contextlib
+import pathlib,json,ast,io,contextlib,hashlib,sys
 import nbformat
 from IPython.core.inputtransformer2 import TransformerManager
 from pyflakes.api import check
 from pyflakes.reporter import Reporter
 ROOT=pathlib.Path(__file__).resolve().parents[1];REPO=ROOT;rows=[]
+manifest=json.loads((ROOT/'results/reconstruction-manifest.json').read_text())
+expected_paths={r['notebook']:r for r in manifest}
 for p in REPO.rglob('*.ipynb'):
  n=nbformat.read(p,as_version=4);nbformat.validate(n)
+ relative=p.relative_to(REPO).as_posix()
+ assert relative in expected_paths, 'Notebook absent from provenance manifest'
+ assert hashlib.sha256(p.read_bytes()).hexdigest()==expected_paths[relative]['notebookSha256'], 'Provenance hash mismatch'
+ assert not any(c.get('outputs') or c.get('attachments') or c.get('execution_count') is not None for c in n.cells), 'Notebook contains execution artifacts'
+ for filename in ['README.md','requirements.in','requirements.txt']:
+  assert (p.parent.parent/filename).is_file(), 'Missing reproduction documentation: '+filename
  codes=[TransformerManager().transform_cell(c.source) for c in n.cells if c.cell_type=='code']
  errors=[];workers=[]
  for i,s in enumerate(codes):
@@ -30,7 +38,8 @@ for p in REPO.rglob('*.ipynb'):
  for e in undefined[:15]:print(e)
 (ROOT/'portfolio_outputs/qa').mkdir(parents=True,exist_ok=True)
 (ROOT/'portfolio_outputs/qa/static-check.json').write_text(json.dumps(rows,indent=2),encoding='utf8')
-expected=len(json.loads((ROOT/'results/reconstruction-manifest.json').read_text()))
+expected=len(manifest)
 assert len(rows)==expected and len({p.parent.parent for p in REPO.rglob('*.ipynb')})==expected
 assert not any(r['syntaxErrors'] for r in rows)
 assert not any(r['undefined'] for r in rows)
+print('Provenance hashes, cleared outputs and reproduction files verified; runtime:',sys.version.split()[0])
